@@ -6,7 +6,6 @@ public static class OrthoBlendShader
     public static class ParamNames
     {
         public static readonly StringName Enabled = "OrthoBlendEnabled";
-        public static readonly StringName CameraDistance = "CameraDistance";
         public static readonly StringName Minimum = "OrthoBlendMinimum";
     }
 
@@ -16,17 +15,6 @@ public static class OrthoBlendShader
         set => GlobalShader.Set(ParamNames.Enabled, value);
     }
 
-    public static float CameraDistance
-    {
-        get => GlobalShader.Get<float>(ParamNames.CameraDistance);
-        set
-        {
-            value = Mathf.Abs(value);
-            if (!Mathf.IsEqualApprox(CameraDistance, value))
-                GlobalShader.Set(ParamNames.CameraDistance, value);
-        }
-    }
-
     public static float Minimum
     {
         get => GlobalShader.Get<float>(ParamNames.Minimum);
@@ -34,5 +22,4 @@ public static class OrthoBlendShader
     }
 
     public static void Toggle() => GlobalShader.Toggle(ParamNames.Enabled);
-    public static void Init() => CameraDistance = FrameBoxesSettings.Camera.Distance;
 }
