@@ -9,7 +9,7 @@ uniform float grow : hint_range(-16.0, 16.0, 0.001);
 void vertex() {
     VERTEX += NORMAL * grow;
     APPLY_VERTEX_ORTHO_BLEND
-    applyDepthBias(POSITION);
+    APPLY_VERTEX_DEPTH_BIAS
 }
 
 void fragment() {

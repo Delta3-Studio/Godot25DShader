@@ -8,7 +8,7 @@ uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_en
 
 void vertex() {
     APPLY_VERTEX_ORTHO_BLEND
-    applyDepthBias(POSITION);
+    APPLY_VERTEX_DEPTH_BIAS
 }
 
 void fragment() {
