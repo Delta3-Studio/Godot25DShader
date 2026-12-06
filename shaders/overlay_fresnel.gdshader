@@ -18,7 +18,7 @@ uniform float rim_end : hint_range(-1.0, 1.0);
 
 void vertex() {
     APPLY_VERTEX_ORTHO_BLEND
-    applyDepthBias(POSITION);
+    APPLY_VERTEX_DEPTH_BIAS
 }
 
 void fragment()

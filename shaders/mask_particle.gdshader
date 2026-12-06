@@ -30,7 +30,7 @@ void vertex() {
     }
 
     COMPUTE_VERTEX_POSITION
-    applyDepthBias(POSITION);
+    APPLY_VERTEX_DEPTH_BIAS
 }
 
 void fragment() {

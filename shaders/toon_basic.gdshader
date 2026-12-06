@@ -20,7 +20,7 @@ uniform vec3 uv1_offset;
 
 void vertex() {
     APPLY_VERTEX_ORTHO_BLEND
-    applyDepthBias(POSITION);
+    APPLY_VERTEX_DEPTH_BIAS
     UV = UV * uv1_scale.xy + uv1_offset.xy;
 }
 
